@@ -1,0 +1,44 @@
+.form input {
+  margin-right: 5px;
+  padding: 6px;
+}
+
+.form button {
+  padding: 6px 12px;
+  background: green;
+  color: white;
+  border: none;
+}
+
+table {
+  width: 100%;
+  margin-top: 15px;
+  border-collapse: collapse;
+}
+
+th {
+  background: #003366;
+  color: white;
+}
+
+td, th {
+  padding: 8px;
+  border: 1px solid #ccc;
+}
+
+.del {
+  background: red;
+  color: white;
+  border: none;
+  padding: 5px;
+}
+
+button {
+  margin-right: 5px;
+  padding: 5px 10px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+

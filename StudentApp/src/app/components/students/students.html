@@ -1,0 +1,43 @@
+<h2>Student List</h2>
+
+<div class="form">
+  <input [(ngModel)]="name" placeholder="Name">
+  <input [(ngModel)]="classNo" placeholder="Class">
+  <input [(ngModel)]="section" placeholder="Section">
+  <button (click)="add()">Add Student</button>
+</div>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Class</th>
+    <th>Section</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let s of students()">
+    <td>{{ s.id }}</td>
+
+    <td *ngIf="editId !== s.id">{{ s.name }}</td>
+    <td *ngIf="editId !== s.id">{{ s.class }}</td>
+    <td *ngIf="editId !== s.id">{{ s.section }}</td>
+
+    <td *ngIf="editId === s.id">
+      <input [(ngModel)]="editName">
+    </td>
+    <td *ngIf="editId === s.id">
+      <input [(ngModel)]="editClass">
+    </td>
+    <td *ngIf="editId === s.id">
+      <input [(ngModel)]="editSection">
+    </td>
+
+    <td>
+      <button *ngIf="editId !== s.id" (click)="edit(s)">Edit</button>
+      <button *ngIf="editId === s.id" (click)="update()">Save</button>
+      <button *ngIf="editId === s.id" (click)="cancel()">Cancel</button>
+      <button class="del" (click)="delete(s.id)">Delete</button>
+    </td>
+  </tr>
+</table>
